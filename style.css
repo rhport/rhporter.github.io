@@ -1,0 +1,219 @@
+/* IAI 105 Final Project: AI in Politics
+   Colour scheme picked up from the navy, red and white in AIPC.png */
+
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Inter:wght@400;500;600&display=swap");
+
+:root {
+    --navy: #1b2f5e;
+    --navy-dark: #0f1d3d;
+    --red: #b22234;
+    --red-soft: #f6e3e5;
+    --paper: #ffffff;
+    --page-bg: #eef1f6;
+    --text: #23272f;
+    --muted: #5b6372;
+    --rule: #d8dde6;
+    --radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--page-bg);
+    scroll-behavior: smooth;
+}
+
+/* The body is the centred "page" card */
+body {
+    max-width: 860px;
+    margin: 40px auto;
+    padding: 0 56px 48px;
+    background: var(--paper);
+    color: var(--text);
+    font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    border-radius: var(--radius);
+    box-shadow: 0 10px 40px rgba(15, 29, 61, 0.12);
+}
+
+/* ---------- Headings ---------- */
+
+h1 {
+    font-family: "Merriweather", Georgia, "Times New Roman", serif;
+    color: var(--navy);
+    font-size: 1.6rem;
+    line-height: 1.3;
+    margin: 0 0 18px;
+    padding-left: 16px;
+    border-left: 5px solid var(--red);
+}
+
+/* Page title: a full-width navy banner across the top of the card */
+body > h1:first-of-type {
+    margin: 0 -56px 32px;
+    padding: 48px 56px 40px;
+    border-left: none;
+    border-bottom: 6px solid var(--red);
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    color: #fff;
+    font-size: 2.3rem;
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: 0.01em;
+}
+
+/* ---------- Hero image ---------- */
+
+img {
+    display: block;
+    width: 100%;
+    height: auto;          /* overrides height="400" so the image keeps its proportions */
+    margin: 0 auto;
+    border-radius: var(--radius);
+    box-shadow: 0 6px 24px rgba(15, 29, 61, 0.18);
+}
+
+/* Images with a white background (e.g. AIPres.png): no card styling */
+img.plain {
+    max-width: 640px;
+    margin: 32px auto 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Small grey source line under each image */
+p.img-source {
+    margin: 10px 0 24px;
+    text-align: center;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+/* Undo the citation-card styling for links inside the source line */
+p.img-source > a {
+    display: inline;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+    font-size: inherit;
+    font-weight: 400;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+p.img-source > a::before {
+    content: none;
+}
+
+p.img-source > a:hover {
+    background: none;
+    color: var(--red);
+}
+
+/* ---------- Body text ---------- */
+
+p {
+    margin: 0 0 16px;
+    text-align: justify;
+    hyphens: auto;
+}
+
+/* ---------- Section dividers ---------- */
+
+hr {
+    border: none;
+    height: 3px;
+    width: 120px;
+    margin: 48px auto;
+    background: linear-gradient(90deg, var(--red) 0 33%, var(--paper) 33% 66%, var(--navy) 66% 100%);
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px var(--rule);
+}
+
+/* The last divider just closes the page; hide it */
+hr:last-of-type {
+    display: none;
+}
+
+/* ---------- Links / Works Cited ---------- */
+
+a {
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+a:hover,
+a:focus-visible {
+    color: var(--red);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+}
+
+/* Each citation becomes a tidy card */
+p > a {
+    display: block;
+    padding: 12px 16px 12px 44px;
+    position: relative;
+    background: #f7f8fb;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    line-height: 1.5;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+p > a::before {
+    content: "\2197";      /* ↗ arrow */
+    position: absolute;
+    left: 16px;
+    top: 12px;
+    color: var(--red);
+    font-weight: 600;
+}
+
+p > a:hover {
+    background: var(--red-soft);
+    border-color: var(--red);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 700px) {
+    body {
+        margin: 0;
+        padding: 0 20px 32px;
+        border-radius: 0;
+        font-size: 16px;
+    }
+
+    body > h1:first-of-type {
+        border-radius: 0;
+        margin: 0 -20px 24px;
+        padding: 32px 20px 28px;
+        font-size: 1.7rem;
+    }
+
+    h1 {
+        font-size: 1.35rem;
+    }
+
+    p {
+        text-align: left;
+    }
+
+    hr {
+        margin: 36px auto;
+    }
+}
